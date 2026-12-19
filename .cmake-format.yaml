@@ -1,0 +1,20 @@
+format:
+  line_width: 120
+  tab_size: 2
+  use_tabs: false
+  command_case: lower
+  keyword_case: upper
+  dangle_parens: false
+  max_empty_lines: 1
+  always_wrap:
+    - target_sources
+    - target_link_libraries
+
+markup:
+  enable_markup: true
+
+per_command_overrides:
+  target_link_libraries:
+    line_width: 140
+
+commands: {}
