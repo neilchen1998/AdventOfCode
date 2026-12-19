@@ -2,10 +2,10 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <ranges>
 #include <unordered_map>
 #include <utility>
 #include <vector>
-#include <ranges>
 
 uint64_t SolvePartTwo(std::istream& input)
 {
