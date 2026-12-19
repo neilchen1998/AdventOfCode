@@ -27,6 +27,7 @@ add_executable(${TARGET_NAME} part1_tests.cpp "${PART1_DIR}/solution.cc")
 target_include_directories(${TARGET_NAME} PRIVATE "${PART1_DIR}")
 
 target_link_libraries(${TARGET_NAME} PRIVATE Catch2::Catch2WithMain fmt::fmt)
+target_link_libraries(${TARGET_NAME} PRIVATE project_options)
 
 catch_discover_tests(${TARGET_NAME} TEST_PREFIX
                      "${AOC_YEAR_NAME}.${AOC_DAY_NAME}.part1.")
