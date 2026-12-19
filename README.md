@@ -9,19 +9,19 @@ cmake -S . -B _build-debug \
     -DCMAKE_BUILD_TYPE=Debug \
     -DAOC_YEAR=2026 \
     -DAOC_DAY=1 \
-    -DAOC_PART=1
+    -DAOC_PART=2
 ```
 
 - To build:
 
 ```sh
-cmake --build _build-default --parallel
+cmake --build _build-debug --parallel
 ```
 
 - To run unit test:
 
 ```sh
-ctest --test-dir _build-default --output-on-failure --parallel
+ctest --test-dir _build-debug --output-on-failure --parallel
 ```
 
 ## Format a CMakeLists.txt
