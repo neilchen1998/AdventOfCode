@@ -29,33 +29,39 @@ if(PROJECT_IS_TOP_LEVEL)
   # Set the default build type if not provided
   if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     message(STATUS "No build type specified. Set to 'Release' by default.")
-    set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build." FORCE)
+    set(CMAKE_BUILD_TYPE "Release"
+        CACHE STRING "Choose the type of build." FORCE)
   endif()
 
   # Compiler flags
   add_library(project_options INTERFACE)
 
   # Flags based on the specified build type
-  target_compile_options(project_options INTERFACE
-    $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wall>
-    $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wextra>
-    $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wpedantic>
-
-    # Debug builds
-    $<$<AND:$<CONFIG:Debug>,$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined;-fno-omit-frame-pointer>
+  target_compile_options(
+    project_options
+    INTERFACE
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wall>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wextra>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wpedantic>
+      # Debug builds
+      $<$<AND:$<CONFIG:Debug>,$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined;-fno-omit-frame-pointer>
   )
 
   # Optional flags
   if(PROJECT_NATIVE_OPTIMIZATION)
-    target_compile_options(project_options INTERFACE
-      $<$<AND:$<OR:$<CONFIG:Release>,$<CONFIG:RelWithDebInfo>>,$<CXX_COMPILER_ID:GNU,Clang,AppleClang>>:-march=native>
+    target_compile_options(
+      project_options
+      INTERFACE
+        $<$<AND:$<OR:$<CONFIG:Release>,$<CONFIG:RelWithDebInfo>>,$<CXX_COMPILER_ID:GNU,Clang,AppleClang>>:-march=native>
     )
     message(STATUS "Optimizes for the build machine's CPU")
   endif()
 
   # Linker flags
-  target_link_options(project_options INTERFACE
-    $<$<AND:$<CONFIG:Debug>,$<LINK_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined>
+  target_link_options(
+    project_options
+    INTERFACE
+      $<$<AND:$<CONFIG:Debug>,$<LINK_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined>
   )
 
   # Check if IPO/LTO is supported
