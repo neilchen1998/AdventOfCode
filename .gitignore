@@ -1,5 +1,5 @@
 # build directories
-_build/
+_build-*/
 
 # General
 .DS_Store

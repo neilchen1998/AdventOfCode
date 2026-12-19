@@ -5,7 +5,8 @@
 - Configure the repo:
 
 ```sh
-cmake -S . -B _build/2026-day01-part1 \
+cmake -S . -B _build-debug \
+    -DCMAKE_BUILD_TYPE=Debug \
     -DAOC_YEAR=2026 \
     -DAOC_DAY=1 \
     -DAOC_PART=1
@@ -14,13 +15,19 @@ cmake -S . -B _build/2026-day01-part1 \
 - To build:
 
 ```sh
-cmake --build _build/2026-day01-part1 --parallel
+cmake --build _build-default --parallel
 ```
 
 - To run unit test:
 
 ```sh
-ctest --test-dir _build/2026-day01-part1 --output-on-failure --parallel
+ctest --test-dir _build-default --output-on-failure --parallel
+```
+
+## Format a CMakeLists.txt
+
+```sh
+cmakefmt -i ./<file>
 ```
 
 ## How to Download Inputs
