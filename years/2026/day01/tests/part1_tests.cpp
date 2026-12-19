@@ -1,4 +1,4 @@
-#include "../part1/solution.hpp"
+#include "solution.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 

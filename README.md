@@ -23,6 +23,12 @@ cmake --build _build/2026-day01-part1 --parallel
 ctest --test-dir _build/2026-day01-part1 --output-on-failure --parallel
 ```
 
+## Format a CMakeLists.txt
+
+```sh
+cmakefmt -i ./<file>
+```
+
 ## How to Download Inputs
 
 - Login with your GitHub account on https://adventofcode.com

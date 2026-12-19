@@ -1,5 +1,10 @@
 string(REGEX REPLACE "^0+" "" _aoc_day_num "${AOC_DAY}")
 
+#  Finds all files and directories whose names start with 'day'
+# in the current source directory
+file(GLOB DAY_DIRECTORIES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/day*")
+
+# Loop through all the subdirectories
 foreach(DAY_DIR IN LISTS DAY_DIRECTORIES)
   if(NOT IS_DIRECTORY "${DAY_DIR}")
     continue()
