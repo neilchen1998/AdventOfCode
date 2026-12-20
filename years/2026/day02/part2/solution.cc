@@ -1,11 +1,9 @@
 #include "solution.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
-#include <ranges>
-#include <unordered_map>
-#include <utility>
-#include <vector>
+#include <string>
 
 #include "colour_wheel.hpp"
 
@@ -50,7 +48,7 @@ std::uint64_t SolvePartTwo(std::istream& input)
     while (numOfInstructions > 0)
     {
         // Figure out all the six options that we have
-        std::array<uint16_t, 6> candidates {};
+        std::array<uint16_t, numOfColours> candidates {};
         candidates[0] = (cnts[0] > 0) ? FindNextPosition(cur, redStep) : 0;
         candidates[1] = (cnts[1] > 0) ? FindNextPosition(cur, orangeStep) : 0;
         candidates[2] = (cnts[2] > 0) ? FindNextPosition(cur, yellowStep) : 0;

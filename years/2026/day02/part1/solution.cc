@@ -1,11 +1,7 @@
 #include "solution.hpp"
 
-#include <algorithm>
 #include <cstdint>
-#include <ranges>
-#include <unordered_map>
-#include <utility>
-#include <vector>
+#include <string>
 
 #include "colour_wheel.hpp"
 
