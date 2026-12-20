@@ -5,34 +5,30 @@
 #include <fstream>
 #include <sstream>
 
-TEST_CASE("Day 01 Part 1", "[day01][part1]")
+TEST_CASE("Day 02 Part 1", "[day01][part1]")
 {
-    SECTION("Finds the three most frequent numbers")
-    {
-        std::istringstream input{
-            "1 1 1 2 2 3 4 4 4 4"
-        };
 
-        REQUIRE(SolvePartOne(input) == 8);
-    }
-
-    SECTION("Handles fewer than three unique numbers")
-    {
-        std::istringstream input{
-            "5 5 5 10 10"
-        };
-
-        REQUIRE(SolvePartOne(input) == 50);
-    }
-
-    SECTION("AOC Example")
+    SECTION("AOC Example 1")
     {
         std::ifstream input{
-            AOC_EXAMPLE_FILE
-        };
+            "vrvbvg"
 
-        REQUIRE(input.is_open());
+        REQUIRE(SolvePartOne(input) == 33);
+    }
 
-        REQUIRE(SolvePartOne(input) == 186276);
+    SECTION("AOC Example 2")
+    {
+        std::ifstream input{
+            "groovyyoyo"
+
+        REQUIRE(SolvePartOne(input) == 55);
+    }
+
+    SECTION("AOC Example 3")
+    {
+        std::ifstream input{
+            "roygbvroygbvroygbv"
+
+        REQUIRE(SolvePartOne(input) == 103);
     }
 }
