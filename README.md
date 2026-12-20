@@ -8,8 +8,8 @@
 cmake -S . -B _build-debug \
     -DCMAKE_BUILD_TYPE=Debug \
     -DAOC_YEAR=2026 \
-    -DAOC_DAY=1 \
-    -DAOC_PART=2
+    -DAOC_DAY=2 \
+    -DAOC_PART=ALL
 ```
 
 - To build:

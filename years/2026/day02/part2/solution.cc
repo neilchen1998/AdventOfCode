@@ -7,10 +7,12 @@
 #include <utility>
 #include <vector>
 
+#include "colour_wheel.hpp"
+
 std::uint64_t SolvePartTwo(std::istream& input)
 {
     std::string instructions;
-    getline(input, instructions);
+    std::getline(input, instructions);
 
     std::array<uint16_t, 6> cnts {};
     for (const char instruction : instructions)

@@ -7,14 +7,14 @@
 #include <utility>
 #include <vector>
 
-#include "common/helper.hpp"
+#include "colour_wheel.hpp"
 
 std::uint64_t SolvePartOne(std::istream& input)
 {
     std::uint64_t ret = 0;
 
     std::string instructions;
-    getline(input, instructions);
+    std::getline(input, instructions);
 
     // fmt::println("First 10 instructions: {:.10}", instructions);
 
