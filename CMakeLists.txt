@@ -14,6 +14,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include(CTest)
 
+if(NOT AOC_REPO_ROOT)
+  set(AOC_REPO_ROOT "${CMAKE_SOURCE_DIR}" CACHE PATH "Root directory of the Advent of Code repository")
+endif()
+
 # Advent of Code selectors
 set(AOC_YEAR "ALL" CACHE STRING "Year to build")
 set(AOC_DAY "ALL" CACHE STRING "Day to build")
