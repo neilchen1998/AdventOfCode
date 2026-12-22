@@ -2,77 +2,70 @@
 
 #include <algorithm>
 #include <array>
+#include <cassert>
+#include <compare>
+#include <cstddef>
 #include <cstdint>
+#include <filesystem>
+#include <fmt/core.h>
+#include <fmt/ranges.h>
+#include <fstream>
+#include <functional>
+#include <iostream>
+#include <optional>
+#include <ranges>
+#include <sstream>
 #include <string>
+#include <string_view>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
 
-#include "colour_wheel.hpp"
+#include "grid_geometry.hpp"
+#include "square.hpp"
 
 std::uint64_t SolvePartTwo(std::istream& input)
 {
-    std::string instructions;
-    std::getline(input, instructions);
+    std::uint64_t ret = 0;
+    std::vector<std::string> map;
+    std::vector<Position> marks;
+    std::unordered_set<Square, SquareHash> cache;
 
-    std::array<uint16_t, 6> cnts {};
-    for (const char instruction : instructions)
+    std::string line;
+    while (std::getline(input, line))
     {
-        switch (instruction)
+        if (!line.empty())
         {
-        case 'r':
-            ++cnts[0];
-            break;
-        case 'o':
-            ++cnts[1];
-            break;
-        case 'y':
-            ++cnts[2];
-            break;
-        case 'g':
-            ++cnts[3];
-            break;
-        case 'b':
-            ++cnts[4];
-            break;
-        case 'v':
-            ++cnts[5];
-            break;
-        default:
-            continue;
+            map.push_back(std::move(line));
         }
     }
 
-    // fmt::println("First 10 instructions: {:.10}", instructions);
+    // fmt::println("Map (first five lines): {}", map | std::views::take(5));
 
-    size_t cur = 0;
-    size_t numOfInstructions = instructions.length();
-
-    while (numOfInstructions > 0)
+    // Insert all '#' into a vector
+    for (size_t i = 0; i < map.size(); ++i)
     {
-        // Figure out all the six options that we have
-        std::array<uint16_t, numOfColours> candidates {};
-        candidates[0] = (cnts[0] > 0) ? FindNextPosition(cur, redStep) : 0;
-        candidates[1] = (cnts[1] > 0) ? FindNextPosition(cur, orangeStep) : 0;
-        candidates[2] = (cnts[2] > 0) ? FindNextPosition(cur, yellowStep) : 0;
-        candidates[3] = (cnts[3] > 0) ? FindNextPosition(cur, greenStep) : 0;
-        candidates[4] = (cnts[4] > 0) ? FindNextPosition(cur, blueStep) : 0;
-        candidates[5] = (cnts[5] > 0) ? FindNextPosition(cur, violetStep) : 0;
-
-        // Find the option that can take us the furthest and its index
-        auto it = std::max_element(candidates.begin(), candidates.end());
-        size_t maxIdx = static_cast<size_t>(it - candidates.begin());
-
-        // Move to the next step
-        cur = candidates[maxIdx];
-        --cnts[maxIdx];
-        --numOfInstructions;
-
-        // Being greedy and just exhaust all the instructions since we can jump 6 steps by choosing the same colour
-        if (cnts[maxIdx] > 0)
+        for (size_t j = 0; j < map[i].length(); ++j)
         {
-            cur += (numOfColours * cnts[maxIdx]);
-            numOfInstructions -= cnts[maxIdx];
-            cnts[maxIdx] = 0; // resets the instructions
+            if (map[i][j] == '#')
+            {
+                marks.emplace_back(i, j);
+            }
         }
     }
 
-    return static_cast<uint64_t>(cur);
+    // fmt::println("Marks (first five): {}", marks | std::views::take(5));
+
+    // Loop through all marks by grabbing two marks at a time
+    // calculate the two possible posiitons and see if they are both '#'
+    for (size_t i = 0; i < marks.size() - 1; ++i)
+    {
+        for (size_t j = i + 1; j < marks.size(); ++j)
+        {
+            ret += IsRotatedSquare(map, cache, marks[i], marks[j]);
+        }
+    }
+
+    return ret;
 }

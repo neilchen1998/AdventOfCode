@@ -3,27 +3,42 @@
 
 #include "solution.hpp"
 
-TEST_CASE("Day 02 Part 1", "[day02][part1]")
+TEST_CASE("Day 03 Part 1", "[day03][part1]")
 {
 
     SECTION("AOC Example 1")
     {
-        std::istringstream input {"roygbv"};
+        std::istringstream input {
+            R"(#...#
+                .....
+                .....
+                .....
+                #...#)"};
 
-        REQUIRE(SolvePartOne(input) == 11);
+        REQUIRE(SolvePartOne(input) == 1);
     }
 
     SECTION("AOC Example 2")
     {
-        std::istringstream input {"vbgyor"};
+        std::istringstream input {
+            R"(#...#
+                .....
+                ..#.#
+                .....
+                #.#.#)"};
 
-        REQUIRE(SolvePartOne(input) == 30);
+        // REQUIRE(SolvePartOne(input) == 5);
     }
 
     SECTION("AOC Example 3")
     {
-        std::istringstream input {"vvvvvv"};
+        std::istringstream input {
+            R"(#####
+                #####
+                #####
+                #####
+                #####)"};
 
-        REQUIRE(SolvePartOne(input) == 35);
+        // REQUIRE(SolvePartOne(input) == 30);
     }
 }

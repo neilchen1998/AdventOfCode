@@ -6,7 +6,7 @@
 
 int main()
 {
-    const std::filesystem::path input_path = "inputs/2026/day02.txt";
+    const std::filesystem::path input_path = "inputs/2026/day03.txt";
 
     std::ifstream file {input_path};
 

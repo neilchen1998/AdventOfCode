@@ -1,56 +1,42 @@
 #include "solution.hpp"
 
+#include <cassert>
+#include <cstddef>
 #include <cstdint>
+#include <fmt/core.h>
+#include <fmt/ranges.h>
+#include <iostream>
 #include <string>
+#include <vector>
 
-#include "colour_wheel.hpp"
+#include "grid_geometry.hpp"
+#include "square.hpp"
 
 std::uint64_t SolvePartOne(std::istream& input)
 {
     std::uint64_t ret = 0;
+    std::vector<std::string> map;
 
-    std::string instructions;
-    std::getline(input, instructions);
+    std::string line;
+    while (std::getline(input, line))
+        map.push_back(line);
 
-    // fmt::println("First 10 instructions: {:.10}", instructions);
-
-    size_t cur = 0;
-    size_t next;
-
-    for (const char instruction : instructions)
+    for (size_t i = 0; i < map.size(); ++i)
     {
-        size_t step;
-        switch (instruction)
+        for (size_t j = 0; j < map[i].length(); ++j)
         {
-        case 'r':
-            step = redStep;
-            break;
-        case 'o':
-            step = orangeStep;
-            break;
-        case 'y':
-            step = yellowStep;
-            break;
-        case 'g':
-            step = greenStep;
-            break;
-        case 'b':
-            step = blueStep;
-            break;
-        case 'v':
-            step = violetStep;
-            break;
-        default:
-            continue;
+            // Maximum possible square size from this position.
+            const size_t maxLen = std::min(
+                map.size() - 1 - i,
+                map[i].length() - 1 - j
+            );
+
+            for (size_t len = 1; len <= maxLen; ++len)
+            {
+                if (IsSquare(map, {i, j}, len))
+                    ++ret;
+            }
         }
-
-        next = FindNextPosition(cur, step);
-
-        // fmt::println("Instruction: {}, cur: {}, step: {}, next: {}", instruction, cur, step, next);
-
-        ret += (next - cur);
-
-        cur = next;
     }
 
     return ret;

@@ -6,21 +6,29 @@
 #include <fmt/core.h>
 #include <fmt/ranges.h>
 #include <string>
-#include <unordered_set>
 #include <vector>
 
 #include "grid_geometry.hpp"
 
 bool IsSquare(const std::vector<std::string>& map, const Position& topLeftPos, size_t len)
 {
-    // Make sure all four positions are within bound
-    if ((topLeftPos.x + len) >= map.size() || (topLeftPos.y + len) >= map[topLeftPos.x].length())
+    const size_t x = topLeftPos.x;
+    const size_t y = topLeftPos.y;
+
+    // Validate top-left position
+    if (x >= map.size() || y >= map[x].length())
     {
         return false;
     }
 
-    return (map[topLeftPos.x][topLeftPos.y] == '#') && (map[topLeftPos.x + len][topLeftPos.y] == '#') &&
-           (map[topLeftPos.x + len][topLeftPos.y + len] == '#') && (map[topLeftPos.x][topLeftPos.y + len] == '#');
+    // Validate bottom and right boundaries
+    if (x + len >= map.size() || y + len >= map[x].length())
+    {
+        return false;
+    }
+
+    // Make sure all four corners contain '#'
+    return (map[x][y] == '#') && (map[x + len][y] == '#') && (map[x + len][y + len] == '#') && (map[x][y + len] == '#');
 }
 
 size_t IsRotatedSquare(const std::vector<std::string>& map, std::unordered_set<Square, SquareHash>& cache, const Position& posA, const Position& posB)

@@ -1,7 +1,7 @@
 # Get the year and day name
 get_filename_component(AOC_DAY_NAME "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
 get_filename_component(AOC_YEAR_DIR "${CMAKE_CURRENT_SOURCE_DIR}" DIRECTORY)
-get_filename_component(AOC_YEAR_NAME "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+get_filename_component(AOC_YEAR_NAME "${AOC_YEAR_DIR}" NAME)
 
 set(AOC_DAY_DIR "${AOC_REPO_ROOT}/years/${AOC_YEAR_NAME}/${AOC_DAY_NAME}")
 
@@ -23,6 +23,7 @@ foreach(PART_NUMBER IN ITEMS 1 2)
     "${AOC_PART_DIR}"
     "${AOC_DAY_DIR}/common"
     "${AOC_REPO_ROOT}"
+    "${AOC_REPO_ROOT}/common/geometry"
     "${AOC_REPO_ROOT}/years/${AOC_YEAR_NAME}")
   target_link_libraries(${TARGET_NAME}_solution PUBLIC project_options fmt::fmt)
   target_link_libraries(${TARGET_NAME}_solution PRIVATE ${PART${PART_NUMBER}_LIBRARIES})
