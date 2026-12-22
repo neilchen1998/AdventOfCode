@@ -26,10 +26,7 @@ std::uint64_t SolvePartOne(std::istream& input)
         for (size_t j = 0; j < map[i].length(); ++j)
         {
             // Maximum possible square size from this position.
-            const size_t maxLen = std::min(
-                map.size() - 1 - i,
-                map[i].length() - 1 - j
-            );
+            const size_t maxLen = std::min(map.size() - 1 - i, map[i].length() - 1 - j);
 
             for (size_t len = 1; len <= maxLen; ++len)
             {
