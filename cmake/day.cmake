@@ -25,6 +25,12 @@ foreach(PART_NUMBER IN ITEMS 1 2)
     "${AOC_REPO_ROOT}"
     "${AOC_REPO_ROOT}/common/geometry"
     "${AOC_REPO_ROOT}/years/${AOC_YEAR_NAME}")
+
+    # Provide the day-specific input file path to the solution
+    target_compile_definitions(${TARGET_NAME}_solution PUBLIC
+      "AOC_INPUT_FILE=\"${AOC_REPO_ROOT}/inputs/${AOC_YEAR_NAME}/${AOC_DAY_NAME}.txt\"")
+
+
   target_link_libraries(${TARGET_NAME}_solution PUBLIC project_options fmt::fmt)
   target_link_libraries(${TARGET_NAME}_solution PRIVATE ${PART${PART_NUMBER}_LIBRARIES})
 
