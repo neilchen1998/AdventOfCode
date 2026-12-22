@@ -15,7 +15,7 @@ else()
 endif()
 
 # Get year and day from the directory hierarchy
-get_filename_component(AOC_YEAR_NAME "${CMAKE_CURRENT_SOURCE_DIR}" DIRECTORY)
+get_filename_component(AOC_YEAR_NAME "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
 
 string(REGEX REPLACE "^0+" "" _aoc_day_num "${AOC_DAY}")
 
