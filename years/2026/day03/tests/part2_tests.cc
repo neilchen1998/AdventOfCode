@@ -16,7 +16,7 @@ TEST_CASE("Day 03 Part 2", "[day03][part2]")
                 .......
                 #..#..#)"};
 
-        // REQUIRE(SolvePartTwo(input) == 6);
+        REQUIRE(SolvePartTwo(input) == 6);
     }
 
     SECTION("AOC Example 2")
@@ -28,7 +28,7 @@ TEST_CASE("Day 03 Part 2", "[day03][part2]")
         .....
         #.#.#)"};
 
-        // REQUIRE(SolvePartTwo(input) == 5);
+        REQUIRE(SolvePartTwo(input) == 5);
     }
 
     SECTION("AOC Example 3")
@@ -42,6 +42,6 @@ TEST_CASE("Day 03 Part 2", "[day03][part2]")
                 #######
                 #######)"};
 
-        // REQUIRE(SolvePartTwo(input) == 196);
+        REQUIRE(SolvePartTwo(input) == 196);
     }
 }
