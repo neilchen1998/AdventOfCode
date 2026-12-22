@@ -11,7 +11,7 @@ foreach(YEAR_DIR IN LISTS YEAR_DIRECTORIES)
   # Check which year should be built based on the given cmake argument
   if(AOC_YEAR STREQUAL "ALL" OR AOC_YEAR STREQUAL YEAR_NAME)
 
-    add_subdirectory("${YEAR_NAME}")
+    add_subdirectory("${YEAR_DIR}")
 
   endif()
 
