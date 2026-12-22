@@ -14,7 +14,6 @@ target_link_libraries(${WHEEL_TARGET} PUBLIC project_options)
 
 set(DAY_PARTS "")
 
-
 if(BUILD_TESTING
    AND DAY_PARTS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/CMakeLists.txt")
   add_subdirectory(tests)

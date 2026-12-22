@@ -15,7 +15,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 include(CTest)
 
 if(NOT AOC_REPO_ROOT)
-  set(AOC_REPO_ROOT "${CMAKE_SOURCE_DIR}" CACHE PATH "Root directory of the Advent of Code repository")
+  set(AOC_REPO_ROOT "${CMAKE_SOURCE_DIR}"
+      CACHE PATH "Root directory of the Advent of Code repository")
 endif()
 
 # Advent of Code selectors
@@ -101,6 +102,12 @@ fetchcontent_declare(
   FIND_PACKAGE_ARGS CONFIG 1.15.3)
 fetchcontent_makeavailable(spdlog)
 
+add_library(
+  aoc_geometry
+  STATIC
+  EXCLUDE_FROM_ALL "${AOC_REPO_ROOT}/common/geometry/grid_geometry.cc")
+target_include_directories(aoc_geometry PUBLIC "${AOC_REPO_ROOT}")
+target_link_libraries(aoc_geometry PUBLIC fmt::fmt project_options)
+
 # Project directories
-# add_subdirectory(common)
 add_subdirectory(years)
