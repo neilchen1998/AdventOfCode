@@ -102,28 +102,8 @@ fetchcontent_declare(
   FIND_PACKAGE_ARGS CONFIG 1.15.3)
 fetchcontent_makeavailable(spdlog)
 
-add_library(
-  aoc_geometry
-  STATIC
-  EXCLUDE_FROM_ALL "${AOC_REPO_ROOT}/common/geometry/grid_geometry.cc")
-
-target_include_directories(
-  aoc_geometry
-  PUBLIC "${AOC_REPO_ROOT}/common/geometry")
-
-add_library(
-  aoc_algorithm
-  STATIC
-  EXCLUDE_FROM_ALL "${AOC_REPO_ROOT}/common/algorithm/grid_pathfinding.cc")
-
-target_include_directories(
-  aoc_algorithm
-  PUBLIC "${AOC_REPO_ROOT}/common/algorithm")
-
-target_link_libraries(aoc_algorithm PRIVATE aoc_geometry)
-
-target_include_directories(aoc_geometry PUBLIC "${AOC_REPO_ROOT}")
-target_link_libraries(aoc_geometry PUBLIC fmt::fmt project_options)
+# Common modules
+add_subdirectory(common)
 
 # Project directories
 add_subdirectory(years)
