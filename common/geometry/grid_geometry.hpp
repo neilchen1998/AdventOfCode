@@ -161,3 +161,14 @@ constexpr std::array<std::pair<int, int>, 4> dirOffsets = {{
     {1, 0},  // Down
     {0, 1},  // Right
 }};
+
+constexpr std::array<std::pair<int, int>, 8> directions8 = {{
+    {1, 0},   // Down
+    {1, -1},  // Down-left
+    {0, -1},  // Left
+    {-1, -1}, // Up-left
+    {-1, 0},  // Up
+    {-1, 1},  // Up-right
+    {0, 1},   // Right
+    {1, 1},   // Down-right
+}};

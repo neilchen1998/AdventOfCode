@@ -7,35 +7,35 @@
 
 namespace
 {
-    uint64_t CalculateJoltageTwo(std::string_view batteries)
+uint64_t CalculateJoltageTwo(std::string_view batteries)
+{
+    int targetSz = 12;
+    int removalCnt = batteries.size() - targetSz;
+    std::string selected;
+    selected.reserve(targetSz);
+
+    for (char battery : batteries)
     {
-        int targetSz = 12;
-        int removalCnt = batteries.size() - targetSz;
-        std::string selected;
-        selected.reserve(targetSz);
-
-        for (char battery : batteries)
+        while (removalCnt > 0 && !selected.empty() && battery > selected.back())
         {
-            while (removalCnt > 0 && !selected.empty() && battery > selected.back())
-            {
-                selected.pop_back();
-                --removalCnt;
-            }
-
-            selected.push_back(battery);
+            selected.pop_back();
+            --removalCnt;
         }
 
-        selected.resize(targetSz);
-
-        uint64_t ret = 0;
-        for (const char digit : selected)
-        {
-            ret = ret * 10 + (digit - '0');
-        }
-
-        return ret;
+        selected.push_back(battery);
     }
+
+    selected.resize(targetSz);
+
+    uint64_t ret = 0;
+    for (const char digit : selected)
+    {
+        ret = ret * 10 + (digit - '0');
+    }
+
+    return ret;
 }
+} // namespace
 
 uint64_t SolvePartTwo(std::istream& input)
 {

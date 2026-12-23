@@ -8,14 +8,14 @@
 
 namespace
 {
-    int CalculateJoltageOne(std::string_view batteries)
-    {
-        auto first = std::max_element(batteries.begin(), batteries.end() - 1);
-        auto second = std::max_element(first + 1, batteries.end());
+int CalculateJoltageOne(std::string_view batteries)
+{
+    auto first = std::max_element(batteries.begin(), batteries.end() - 1);
+    auto second = std::max_element(first + 1, batteries.end());
 
-        return (*first - '0') * 10 + (*second - '0');
-    }
+    return (*first - '0') * 10 + (*second - '0');
 }
+} // namespace
 
 uint64_t SolvePartOne(std::istream& input)
 {
