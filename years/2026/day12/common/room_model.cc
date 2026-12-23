@@ -4,26 +4,13 @@
 #include <array>
 #include <cassert>
 #include <cctype>
-#include <compare>
 #include <cstddef>
-#include <cstdint>
-#include <filesystem>
 #include <fmt/core.h>
 #include <fmt/ranges.h>
-#include <fstream>
-#include <functional>
 #include <iostream>
-#include <limits>
-#include <optional>
-#include <queue>
-#include <ranges>
 #include <regex>
-#include <sstream>
 #include <string>
-#include <string_view>
-#include <tuple>
 #include <unordered_map>
-#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -192,6 +179,12 @@ SolverContext ParseRoom(std::istream& input)
 
     while (std::getline(input, line))
     {
+        // Remove a carriage return character ('\r') from the end of line if it exists
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
+
         if (line.empty())
         {
             continue;

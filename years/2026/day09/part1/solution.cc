@@ -1,33 +1,17 @@
 #include "solution.hpp"
 
-#include <algorithm>
-#include <array>
 #include <cassert>
-#include <compare>
 #include <cstdarg>
 #include <cstddef>
 #include <cstdint>
 #include <fmt/core.h>
 #include <fmt/ranges.h>
-#include <fstream>
-#include <functional>
 #include <iostream>
-#include <limits>
-#include <numeric>
-#include <optional>
-#include <queue>
-#include <random>
-#include <ranges>
-#include <regex>
-#include <sstream>
 #include <stdexcept>
 #include <string>
-#include <string_view>
-#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "pipe_puzzle.hpp"

@@ -3,13 +3,10 @@
 #include <cstdarg>
 #include <cstddef>
 #include <cstdint>
-#include <fmt/core.h>
-#include <fmt/ranges.h>
 #include <regex>
 #include <string>
 
 #include "accumulator_instruction.hpp"
-#include "grid_geometry.hpp"
 
 int64_t SolvePartOne(std::istream& input)
 {
@@ -43,6 +40,12 @@ int64_t SolvePartOne(std::istream& input)
 
     while (std::getline(input, line))
     {
+        // Remove a carriage return character ('\r') from the end of line if it exists
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
+
         std::smatch match;
 
         if (!std::regex_match(line, match, pattern))
