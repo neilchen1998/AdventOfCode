@@ -3,9 +3,9 @@
 #include <istream>
 #include <string>
 
-std::vector<std::vector<char>> LoadDiagram(std::istream& input)
+Diagram LoadDiagram(std::istream& input)
 {
-    std::vector<std::vector<char>> map;
+    Diagram map;
     std::string line;
     while (std::getline(input, line))
     {

@@ -5,7 +5,7 @@
 #include <iostream>
 
 #include "diagram.hpp"
-#include "grid_geometry.hpp"    // directions8
+#include "grid_geometry.hpp" // directions8
 
 namespace
 {
