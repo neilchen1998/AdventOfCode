@@ -1,6 +1,5 @@
 #include "pipe_puzzle.hpp"
 
-#include <algorithm>
 #include <cassert>
 #include <cstdarg>
 #include <cstddef>
