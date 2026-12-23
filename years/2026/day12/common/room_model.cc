@@ -197,6 +197,12 @@ SolverContext ParseRoom(std::istream& input)
             continue;
         }
 
+        // Remove a carriage return character ('\r') from the end of line if it exists
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
+
         // Use regex to capture the name of the room
         std::smatch match;
         if (std::regex_search(line, match, roomLinePattern))
