@@ -163,14 +163,14 @@ Point SolvePartOne(std::istream& input)
             {
                 const Point& ref = *graph.at(instr.ref).pt;
 
-                return {ref.col + instr.dx, ref.col + instr.dy};
+                return {ref.row + instr.dx, ref.col + instr.dy};
             }
             else if constexpr (std::is_same_v<T, MidPointRule>)
             {
                 const Point& ref1 = *graph.at(instr.ref1).pt;
                 const Point& ref2 = *graph.at(instr.ref2).pt;
 
-                return {static_cast<int32_t>(0.5 * (ref1.col + ref2.col)), static_cast<int32_t>(0.5 * (ref1.col + ref2.col))};
+                return {(ref1.row + ref2.row) / 2, (ref1.col + ref2.col) / 2};
             }
             else
             {
