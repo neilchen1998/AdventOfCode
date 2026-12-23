@@ -1,23 +1,19 @@
 #include "solution.hpp"
 
+#include <algorithm>
 #include <cctype>
 #include <cstddef>
 #include <iostream>
 #include <numeric>
 #include <string>
+#include <string_view>
 #include <vector>
 #include <ranges>
 
 #include "worksheet.hpp"
 
-namespace
-{
-
-} // namespace
-
 uint64_t SolvePartTwo(std::istream& input)
 {
-    // Part Two
     std::string line;
     std::vector<std::string> rawInputs;
     std::vector<uint64_t> colResult;
@@ -31,13 +27,20 @@ uint64_t SolvePartTwo(std::istream& input)
         rawInputs.push_back(line);
     }
 
+    // Find the max. width from all input lines
+    size_t width = 0;
+    for (const std::string_view row : rawInputs)
+    {
+        width = std::max(row.length(), width);
+    }
+
     std::vector<std::string> section;
-    for (int i = rawInputs.front().size() - 1; i >= 0; --i)
+    for (size_t i = width; i-- > 0;)
     {
         std::string col;
         for (const auto& row : rawInputs)
         {
-            col += row[i];
+            col += (i < row.size() ? row[i] : ' ');
         }
 
         // Continue if this column does not contain any digits
@@ -64,5 +67,5 @@ uint64_t SolvePartTwo(std::istream& input)
         }
     }
 
-    return std::accumulate(colResult.begin(), colResult.end(), 0LL);
+    return std::accumulate(colResult.begin(), colResult.end(), 0ULL);
 }
