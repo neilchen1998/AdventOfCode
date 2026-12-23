@@ -5,10 +5,10 @@
 #include <cstddef>
 #include <iostream>
 #include <numeric>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <vector>
-#include <ranges>
 
 #include "worksheet.hpp"
 

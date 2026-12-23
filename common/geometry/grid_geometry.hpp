@@ -39,6 +39,28 @@ struct fmt::formatter<Position> : fmt::formatter<std::string_view>
     }
 };
 
+struct Position3D
+{
+    size_t x;
+    size_t y;
+    size_t z;
+
+    Position3D(size_t x, size_t y, size_t z) : x(x), y(y), z(z)
+    {
+    }
+
+    auto operator<=>(const Position3D&) const = default;
+
+    size_t DistanceSquare(const Position3D& other) const
+    {
+        const auto dx = x > other.x ? x - other.x : other.x - x;
+        const auto dy = y > other.y ? y - other.y : other.y - y;
+        const auto dz = z > other.z ? z - other.z : other.z - z;
+
+        return dx * dx + dy * dy + dz * dz;
+    }
+};
+
 struct Point
 {
     size_t row;

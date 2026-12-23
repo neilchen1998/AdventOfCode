@@ -11,11 +11,6 @@
 
 #include "worksheet.hpp"
 
-namespace
-{
-
-} // namespace
-
 uint64_t SolvePartOne(std::istream& input)
 {
     std::string line;
