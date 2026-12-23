@@ -25,6 +25,12 @@ std::vector<PlacementRule> ParseRules(std::istream& input)
 
     while (std::getline(input, line))
     {
+        // Remove a carriage return character ('\r') from the end of line if it exists
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
+
         std::smatch match;
 
         if (std::regex_match(line, match, absoluteRegex))
