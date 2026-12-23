@@ -24,6 +24,7 @@ foreach(PART_NUMBER IN ITEMS 1 2)
     "${AOC_DAY_DIR}/common"
     "${AOC_REPO_ROOT}"
     "${AOC_REPO_ROOT}/common/geometry"
+    "${AOC_REPO_ROOT}/common/algorithm"
     "${AOC_REPO_ROOT}/years/${AOC_YEAR_NAME}")
 
     # Provide the day-specific input file path to the solution

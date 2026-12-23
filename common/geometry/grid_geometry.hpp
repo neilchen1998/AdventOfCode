@@ -71,6 +71,15 @@ struct Point
     }
 };
 
+template <>
+struct fmt::formatter<Point> : fmt::formatter<std::string_view>
+{
+    auto format(const Point& p, fmt::format_context& ctx) const
+    {
+        return fmt::format_to(ctx.out(), "({}, {})", p.row, p.col);
+    }
+};
+
 struct PointHash
 {
     size_t operator()(const Point& p) const

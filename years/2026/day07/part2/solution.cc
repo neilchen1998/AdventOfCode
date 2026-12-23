@@ -9,6 +9,9 @@
 #include <unordered_map>
 #include <vector>
 
+#include "grid_geometry.hpp"
+#include "placement_rules.hpp"
+
 /// Solves a system of linear placement constraints and returns the position
 /// of the requested target node.
 Point SolveLinearSystem(const std::vector<PlacementRule>& rules, const std::string& target)

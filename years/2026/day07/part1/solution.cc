@@ -12,24 +12,8 @@
 #include <utility>
 #include <vector>
 
-struct RuleState
-{
-    const PlacementRule* rule = nullptr;
-    size_t unresolvedUpstreamCnt = 0;
-    bool visited = false;
-};
-
-struct PointNode
-{
-    ///@brief The IDs of ruleStates that define this node
-    std::vector<size_t> ruleStates;
-
-    ///@brief The IDs of nodes that are dependent on this node
-    std::vector<size_t> downstreams;
-
-    ///@brief An optional member of Point if solved
-    std::optional<Point> pt = std::nullopt;
-};
+#include "grid_geometry.hpp"
+#include "placement_rules.hpp"
 
 Point SolvePartOne(std::istream& input)
 {
@@ -179,14 +163,14 @@ Point SolvePartOne(std::istream& input)
             {
                 const Point& ref = *graph.at(instr.ref).pt;
 
-                return {ref.x + instr.dx, ref.y + instr.dy};
+                return {ref.col + instr.dx, ref.col + instr.dy};
             }
             else if constexpr (std::is_same_v<T, MidPointRule>)
             {
                 const Point& ref1 = *graph.at(instr.ref1).pt;
                 const Point& ref2 = *graph.at(instr.ref2).pt;
 
-                return {static_cast<int32_t>(0.5 * (ref1.x + ref2.x)), static_cast<int32_t>(0.5 * (ref1.y + ref2.y))};
+                return {static_cast<int32_t>(0.5 * (ref1.col + ref2.col)), static_cast<int32_t>(0.5 * (ref1.col + ref2.col))};
             }
             else
             {
