@@ -1,6 +1,9 @@
 # build directories
 _build-*/
 
+# Zed
+.zed/*
+
 # General
 .DS_Store
 .localized
