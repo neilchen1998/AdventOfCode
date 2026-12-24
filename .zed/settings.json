@@ -1,9 +1,0 @@
-{
-  "lsp": {
-    "clangd": {
-      "initialization_options": {
-        "compilationDatabasePath": "_build-debug"
-      }
-    }
-  }
-}
