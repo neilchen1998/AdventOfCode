@@ -1,3 +1,19 @@
+include(FetchContent)
+
+# Try to find Catch2 that is at least 3.8 but the same major version
+fetchcontent_declare(
+  Catch2
+  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+  GIT_TAG v3.8.1
+  GIT_SHALLOW TRUE
+  FIND_PACKAGE_ARGS 3.8...<4.0 CONFIG)
+fetchcontent_makeavailable(Catch2)
+if(Catch2_FOUND)
+  list(APPEND CMAKE_MODULE_PATH "${CATCH2_DIR}")
+else()
+  list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
+endif()
+
 # Find all subdirectories under 'years'
 file(GLOB YEAR_DIRECTORIES CONFIGURE_DEPENDS
      "${CMAKE_CURRENT_SOURCE_DIR}/20[0-9][0-9]")
