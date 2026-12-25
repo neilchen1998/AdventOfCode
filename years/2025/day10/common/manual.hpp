@@ -7,9 +7,9 @@
 
 struct Manual
 {
-    std::vector<uint16_t> lights;
-    std::vector<std::vector<uint16_t>> groups;
-    std::vector<uint16_t> values;
+    std::vector<int16_t> lights;
+    std::vector<std::vector<int16_t>> groups;
+    std::vector<int16_t> values;
 };
 
 std::vector<Manual> ParseManual(std::istream& input);

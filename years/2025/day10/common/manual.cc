@@ -15,10 +15,10 @@
 
 #include "ortools/sat/cp_model.h"
 
-std::vector<uint16_t> ParseLight(std::string_view lights)
+std::vector<int16_t> ParseLight(std::string_view lights)
 {
     const size_t N = lights.length();
-    std::vector<uint16_t> ret(N, 0);
+    std::vector<int16_t> ret(N, 0);
 
     for (size_t i = 0; i < N; ++i)
     {
@@ -60,7 +60,7 @@ std::vector<Manual> ParseManual(std::istream& input)
             std::string contents = line.substr(pos + 1, close - pos - 1);
 
             // Get each number within the same group
-            std::vector<uint16_t> group;
+            std::vector<int16_t> group;
             std::stringstream ss(contents);
             std::string num;
             while (std::getline(ss, num, ','))
@@ -89,91 +89,4 @@ std::vector<Manual> ParseManual(std::istream& input)
     }
 
     return ret;
-}
-
-std::optional<int64_t> SolveManual(const Manual& manual, bool solveJoltage)
-{
-    using namespace operations_research;
-    using namespace operations_research::sat;
-
-    const size_t targetSize = solveJoltage ? manual.values.size() : manual.lights.size();
-    const size_t buttonCount = manual.groups.size();
-
-    // Create a CP-SAT model
-    CpModelBuilder model;
-
-    // Create decision variables
-    std::vector<IntVar> x;
-    x.reserve(buttonCount);
-
-    // Maximum possible presses for each button
-    for (const auto& group : manual.groups)
-    {
-        int64_t upper = 1;
-
-        if (solveJoltage)
-        {
-            upper = group.empty() ? 0 : INT64_MAX;
-
-            for (uint16_t index : group)
-            {
-                upper = std::min(upper, static_cast<int64_t>(manual.values[index]));
-            }
-        }
-
-        x.push_back(model.NewIntVar(Domain(0, upper)));
-    }
-
-    // Constraints for each target light/counter.
-    for (size_t i = 0; i < targetSize; ++i)
-    {
-        LinearExpr expr;
-        int64_t maxSum = 0;
-
-        for (size_t j = 0; j < buttonCount; ++j)
-        {
-            for (uint16_t index : manual.groups[j])
-            {
-                if (index == i)
-                {
-                    expr += x[j];
-                    ++maxSum;
-                    break;
-                }
-            }
-        }
-
-        if (solveJoltage)
-        {
-            model.AddEquality(expr, manual.values[i]);
-        }
-        else
-        {
-            // Sum must have the target parity.
-            IntVar k = model.NewIntVar(Domain(0, maxSum / 2));
-
-            expr -= 2 * k;
-
-            model.AddEquality(expr, manual.lights[i]);
-        }
-    }
-
-    // Minimize the total number of presses.
-    LinearExpr objective;
-
-    for (const auto& var : x)
-    {
-        objective += var;
-    }
-
-    model.Minimize(objective);
-
-    const CpSolverResponse response = Solve(model.Build());
-
-    if (response.status() != CpSolverStatus::OPTIMAL)
-    {
-        return std::nullopt;
-    }
-
-    return static_cast<int64_t>(response.objective_value());
 }
