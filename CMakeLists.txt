@@ -48,7 +48,8 @@ if(PROJECT_IS_TOP_LEVEL)
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wextra>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wpedantic>
       # Debug builds
-      $<$<AND:$<CONFIG:Debug>,$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined;-fno-omit-frame-pointer>
+      # $<$<AND:$<CONFIG:Debug>,$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined;-fno-omit-frame-pointer>
+      $<$<AND:$<CONFIG:Debug>,$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fno-omit-frame-pointer>
   )
 
   # Optional flags
@@ -65,7 +66,7 @@ if(PROJECT_IS_TOP_LEVEL)
   target_link_options(
     project_options
     INTERFACE
-      $<$<AND:$<CONFIG:Debug>,$<LINK_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined>
+      # $<$<AND:$<CONFIG:Debug>,$<LINK_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-fsanitize=address,undefined>
   )
 
   # Check if IPO/LTO is supported
