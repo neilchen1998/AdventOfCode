@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <fmt/core.h>
 #include <fmt/ranges.h>
+#include <functional>
 #include <iostream>
 #include <istream>
 #include <iterator>
@@ -20,7 +21,9 @@ uint64_t SolvePartOne(std::istream& input)
 {
     Racks racks = ParseRacks(input);
 
-    std::unordered_map<std::string, uint64_t> memo;
+    // Use the transparent hash functor so that we can look up with std::string_view
+    // and avoid constructing a new string
+    std::unordered_map<std::string, uint64_t, StringHash, std::equal_to<>> memo;
 
     auto dfs = [&](auto&& self, std::string_view node) -> uint64_t {
         if (node == "out")
@@ -28,19 +31,22 @@ uint64_t SolvePartOne(std::istream& input)
             return 1;
         }
 
-        if (auto it = memo.find(std::string(node)); it != memo.end())
+        if (auto it = memo.find(node); it != memo.end())
         {
             return it->second;
         }
 
         uint64_t paths = 0;
 
-        for (const std::string& neighbour : racks.at(std::string(node)))
+        if (auto it = racks.find(node); it != racks.end())
         {
-            paths += self(self, neighbour);
+            for (const std::string& neighbour : it->second)
+            {
+                paths += self(self, neighbour);
+            }
         }
 
-        memo[std::string(node)] = paths;
+        memo.emplace(node, paths);
 
         return paths;
     };
