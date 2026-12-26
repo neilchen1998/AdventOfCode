@@ -17,7 +17,7 @@ struct StringHash
 
     [[nodiscard]] size_t operator()(std::string_view sv) const noexcept
     {
-        return std::hash<std::string_view>{}(sv);
+        return std::hash<std::string_view> {}(sv);
     }
 };
 
