@@ -4,6 +4,7 @@
 #include <array>
 #include <cassert>
 #include <compare>
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
@@ -17,18 +18,159 @@
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
 #include <vector>
 
+/// @briefConcept that represents  an integral numeric type, excluding bool.
+template <typename T>
+concept Numeric = std::integral<T> && !std::is_same_v<std::remove_cvref_t<T>, bool>;
+
+/// @brief Concept that represents  an integral numeric type, excluding bool.
+///
+/// Accepts numeric types after stripping top-level references (&, &&) and const/volatile qualifiers from T.
+template <typename T>
+concept Scalar = Numeric<std::remove_cvref_t<T>>;
+
+/// @brief Determines how an expression operand is stored.
+///
+/// Preserves an lvalue reference to avoid copying the referenced expression while storing an rvalue by value
+/// to assure the lifetime is extended.
+template <typename T>
+using ExpressionStorage = std::conditional_t<std::is_lvalue_reference_v<T>, T, std::remove_cvref_t<T>>;
+
+/// @brief Concept that represents an expression that contains both x and y members of type 'Numeric'.
+template <typename E>
+concept PositionExpression = requires(const E& expr) {
+    { expr.x() } noexcept -> Numeric;
+    { expr.y() } noexcept -> Numeric;
+
+    // Make sure both expr.x() and expr.y() share the same common type
+    requires std::common_with<decltype(expr.x()), decltype(expr.y())>;
+};
+
 struct Position
 {
-    size_t x;
-    size_t y;
+    int64_t x;
+    int64_t y;
+
+    template <Numeric X, Numeric Y>
+    constexpr Position(X x, Y y) : x(static_cast<int64_t>(x)), y(static_cast<int64_t>(y))
+    {
+    }
 
     auto operator<=>(const Position&) const = default;
 };
+
+/// @brief An expression for binary operations on two 'PositionExpression'.
+///
+/// Stores both operands and lazily evaluates the operation.
+///
+/// @tparam L Left-hand position expression type.
+/// @tparam R Right-hand position expression type.
+/// @tparam Op Binary operation.
+template <PositionExpression L, PositionExpression R, typename Op>
+class PositionBinaryExpression
+{
+  public:
+    constexpr PositionBinaryExpression(L&& lhs, R&& rhs) : _lhs(std::forward<L>(lhs)), _rhs(std::forward<R>(rhs))
+    {
+    }
+
+    constexpr auto x() const
+    {
+        return op(_lhs.x(), _rhs.x());
+    }
+    constexpr auto y() const
+    {
+        return op(_lhs.y(), _rhs.y());
+    }
+
+  private:
+    ExpressionStorage<L> _lhs;
+    ExpressionStorage<R> _rhs;
+};
+
+/// @brief An expression for binary operations on a scalar and a 'PositionExpression'.
+///
+/// Lazily applies the operation.
+///
+/// @tparam E Position expression type.
+/// @tparam S Scalar type.
+/// @tparam Op Binary operation.
+template <PositionExpression E, Scalar S, typename Op>
+struct PositionScalarExpression
+{
+    [[no_unique_address]] Op op {};
+    E expr;
+    S scalar;
+
+    constexpr PositionScalarExpression(E e, S s) : expr(std::move(e)), scalar(std::move(s))
+    {
+    }
+
+    constexpr auto x() const
+    {
+        return op(scalar, expr.x());
+    }
+
+    constexpr auto y() const
+    {
+        return op(scalar, expr.y());
+    }
+};
+
+/// @brief An expression for unary operations on a 'PositionExpression'.
+///
+/// Lazily applies the operation.
+///
+/// @tparam E Position expression type.
+/// @tparam Op Unary operation.
+template <PositionExpression E, typename Op>
+struct PositionUnaryExpression
+{
+    [[no_unique_address]] Op op {};
+    E expr;
+
+    constexpr explicit PositionUnaryExpression(E&& e) : expr(std::forward<E>(e))
+    {
+    }
+
+    constexpr auto x() const
+    {
+        return op(expr.x());
+    }
+    constexpr auto y() const
+    {
+        return op(expr.y());
+    }
+};
+
+template <PositionExpression L, PositionExpression R>
+constexpr auto operator+(L&& lhs, R&& rhs)
+{
+    return PositionBinaryExpression<L, R, std::plus<>> {std::forward<L>(lhs), std::forward<R>(rhs)};
+}
+
+template <PositionExpression L, PositionExpression R>
+constexpr auto operator-(L&& lhs, R&& rhs)
+{
+    return PositionBinaryExpression<L, R, std::minus<>> {std::forward<L>(lhs), std::forward<R>(rhs)};
+}
+
+template <PositionExpression E>
+constexpr auto operator-(E&& expr)
+{
+    return PositionUnaryExpression<E, std::negate<>> {std::forward<E>(expr)};
+}
+
+template <Scalar S, PositionExpression E>
+constexpr auto operator*(S&& scalar, E&& expr)
+{
+    return PositionScalarExpression<E, std::decay_t<S>, std::multiplies<>> {std::forward<E>(expr), std::forward<S>(scalar)};
+}
 
 template <>
 struct fmt::formatter<Position> : fmt::formatter<std::string_view>
