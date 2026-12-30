@@ -18,8 +18,12 @@ class Shape
 
     bool operator==(const Shape& other) const noexcept = default;
 
+    /// @brief Rotates the shape CCW by 90 degrees.
+    /// @return A new Shape instance rotated 90 degrees CCW.
     Shape Rotate() const;
 
+    /// @brief Flips the shape horizontally w.r.t the vertical axis.
+    /// @return A new Shape instance mirrored across the vertical axis.
     Shape Flip() const;
 
     size_t GetHeight() const;

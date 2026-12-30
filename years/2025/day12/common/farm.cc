@@ -62,13 +62,21 @@ void Shape::CalculateDimension()
 Shape Shape::Rotate() const
 {
     Shape ret;
+    ret._pts.reserve(_pts.size());
+
+    size_t maxCol = 0;
+    for (const auto& pt : _pts)
+    {
+        maxCol = std::max(pt.col, maxCol);
+    }
 
     for (const auto& pt : _pts)
     {
-        ret._pts.push_back({pt.col, -pt.row});
+        ret._pts.push_back({maxCol - pt.col, pt.row});
     }
 
     ret.Normalize();
+    ret.CalculateDimension();
 
     return ret;
 }
@@ -76,13 +84,21 @@ Shape Shape::Rotate() const
 Shape Shape::Flip() const
 {
     Shape ret;
+    ret._pts.reserve(_pts.size());
+
+    size_t maxCol = 0;
+    for (const auto& pt : _pts)
+    {
+        maxCol = std::max(pt.col, maxCol);
+    }
 
     for (const auto& pt : _pts)
     {
-        ret._pts.push_back({pt.row, -pt.col});
+        ret._pts.push_back({ pt.row, maxCol - pt.col });
     }
 
     ret.Normalize();
+    ret.CalculateDimension();
 
     return ret;
 }
