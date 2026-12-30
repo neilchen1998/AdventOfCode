@@ -4,6 +4,7 @@
 #include <array>
 #include <cassert>
 #include <compare>
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
@@ -17,10 +18,29 @@
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
 #include <vector>
+
+template <typename T>
+concept Numeric = std::integral<T> || std::floating_point<T>;
+
+template <typename T>
+concept Scalar = std::is_arithmetic_v<std::remove_cvref_t<T>> && !std::is_same_v<std::remove_cvref_t<T>, bool>;
+
+template <typename T>
+using ExpressionStorage = std::conditional_t<std::is_lvalue_reference_v<T>, T, std::remove_cvref_t<T>>;
+
+template <typename E>
+concept PositionExpression = requires(const E& expr) {
+    { expr.x() } noexcept -> Numeric;
+    { expr.y() } noexcept -> Numeric;
+
+    // Make sure both expr.x() and expr.y() share the same common type
+    requires std::common_with<decltype(expr.x()), decltype(expr.y())>;
+};
 
 struct Position
 {
@@ -29,6 +49,94 @@ struct Position
 
     auto operator<=>(const Position&) const = default;
 };
+
+template <PositionExpression L, PositionExpression R, typename Op>
+class PositionBinaryExpression
+{
+  public:
+    constexpr PositionBinaryExpression(L&& lhs, R&& rhs) : _lhs(std::forward<L>(lhs)), _rhs(std::forward<R>(rhs))
+    {
+    }
+
+    constexpr auto x() const
+    {
+        return op(_lhs.x(), _rhs.x());
+    }
+    constexpr auto y() const
+    {
+        return op(_lhs.y(), _rhs.y());
+    }
+
+  private:
+    ExpressionStorage<L> _lhs;
+    ExpressionStorage<R> _rhs;
+};
+
+template <PositionExpression E, Scalar S, typename Op>
+struct PositionScalarExpression
+{
+    [[no_unique_address]] Op op {};
+    E expr;
+    S scalar;
+
+    constexpr PositionScalarExpression(E e, S s) : expr(std::move(e)), scalar(std::move(s))
+    {
+    }
+
+    constexpr auto x() const
+    {
+        return op(scalar, expr.x());
+    }
+
+    constexpr auto y() const
+    {
+        return op(scalar, expr.y());
+    }
+};
+
+template <PositionExpression E, typename Op>
+struct PositionUnaryExpression
+{
+    [[no_unique_address]] Op op {};
+    E expr;
+
+    constexpr explicit PositionUnaryExpression(E&& e) : expr(std::forward<E>(e))
+    {
+    }
+
+    constexpr auto x() const
+    {
+        return op(expr.x());
+    }
+    constexpr auto y() const
+    {
+        return op(expr.y());
+    }
+};
+
+template <PositionExpression L, PositionExpression R>
+constexpr auto operator+(L&& lhs, R&& rhs)
+{
+    return PositionBinaryExpression<L, R, std::plus<>> {std::forward<L>(lhs), std::forward<R>(rhs)};
+}
+
+template <PositionExpression L, PositionExpression R>
+constexpr auto operator-(L&& lhs, R&& rhs)
+{
+    return PositionBinaryExpression<L, R, std::minus<>> {std::forward<L>(lhs), std::forward<R>(rhs)};
+}
+
+template <PositionExpression E>
+constexpr auto operator-(E&& expr)
+{
+    return PositionUnaryExpression<E, std::negate<>> {std::forward<E>(expr)};
+}
+
+template <Scalar S, PositionExpression E>
+constexpr auto operator*(S&& scalar, E&& expr)
+{
+    return PositionScalarExpression<E, std::decay_t<S>, std::multiplies<>> {std::forward<E>(expr), std::forward<S>(scalar)};
+}
 
 template <>
 struct fmt::formatter<Position> : fmt::formatter<std::string_view>
