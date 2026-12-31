@@ -15,8 +15,8 @@
 #include <utility>
 #include <vector>
 
-#include "junction.hpp"
 #include "grid_union.hpp"
+#include "junction.hpp"
 
 std::uint64_t SolvePartTwo(std::istream& input)
 {

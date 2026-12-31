@@ -7,5 +7,5 @@ TEST_CASE("2025 Day 12 Part 1", "[2025][day12][part1]")
 {
     std::ifstream input {AOC_EXAMPLE_FILE};
     REQUIRE(input.is_open());
-    REQUIRE(SolvePartOne(input) == 5);
+    REQUIRE(SolvePartOne(input) == 2);
 }

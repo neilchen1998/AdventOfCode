@@ -94,7 +94,7 @@ Shape Shape::Flip() const
 
     for (const auto& pt : _pts)
     {
-        ret._pts.push_back({ pt.row, maxCol - pt.col });
+        ret._pts.push_back({pt.row, maxCol - pt.col});
     }
 
     ret.Normalize();
@@ -205,7 +205,7 @@ ShapesAndRegions ParseShapesAndRegions(std::istream& input)
                 values.push_back(value);
             }
 
-            ret.regions.emplace_back(Region {.row = row, .col = col, .quantities = values});
+            ret.regions.emplace_back(Region {.row = row, .col = col, .cnts = values});
         }
     }
 

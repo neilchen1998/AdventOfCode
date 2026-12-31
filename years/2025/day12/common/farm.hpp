@@ -34,6 +34,13 @@ class Shape
 
     std::vector<Shape> GenerateAllVariations() const;
 
+    /// @brief Gets the points of the shape.
+    /// @return The points.
+    inline const std::vector<Point>& GetPoints() const noexcept
+    {
+        return _pts;
+    }
+
   private:
     void Normalize();
 
@@ -51,7 +58,7 @@ struct Region
 {
     size_t row;
     size_t col;
-    std::vector<uint16_t> quantities;
+    std::vector<uint16_t> cnts;
 };
 
 struct ShapesAndRegions
