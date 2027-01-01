@@ -178,20 +178,20 @@ void RemovePlacement(const Placement& placement, std::vector<uint64_t>& occupied
 class ExactSolver
 {
   public:
-    ExactSolver(const Region& region, const PlacementGroups& placements)
-        : _region(region), _placementGroups(placements), _occupied((region.row * region.col + 63) / 64, 0)
+    ExactSolver(const Region& region, const PlacementGroups& placementGroups)
+        : _region(region), _placementGroups(placementGroups), _occupied((region.row * region.col + 63) / 64, 0)
     {
         _byCell.resize(region.row * region.col);
 
         // Initialize remaining counts
-        for (const auto& [shape, placementList] : placements)
+        for (const auto& [shape, placements] : placementGroups)
         {
             _remaining[shape] = region.cnts[shape];
 
             // Index every placement by the cells it covers
-            for (size_t p = 0; p < placementList.size(); ++p)
+            for (size_t p = 0; p < placements.size(); ++p)
             {
-                const Placement& placement = placementList[p];
+                const Placement& placement = placements[p];
 
                 for (size_t word = 0; word < placement.mask.size(); ++word)
                 {
@@ -199,7 +199,7 @@ class ExactSolver
 
                     while (bits)
                     {
-                        const size_t bit = static_cast<size_t>(__builtin_ctzll(bits));
+                        const size_t bit = static_cast<size_t>(std::countr_zero(bits));
 
                         const size_t cell = word * 64 + bit;
 
@@ -208,7 +208,7 @@ class ExactSolver
                             _byCell[cell].push_back({shape, p});
                         }
 
-                        bits &= bits - 1;
+                        bits &= bits - 1; // removes the lowest set bit
                     }
                 }
             }
@@ -279,11 +279,11 @@ class ExactSolver
                 return false;
             }
 
-            size_t area = 0;
+            uint16_t area = 0;
 
-            for (uint64_t word : it->second[0].mask)
+            for (uint64_t word : it->second.front().mask)
             {
-                area += static_cast<size_t>(std::popcount(word));
+                area += static_cast<uint16_t>(std::popcount(word));
             }
 
             remainingArea += area * count;
@@ -299,13 +299,17 @@ class ExactSolver
 
         size_t freeCells = 0;
 
+        // Loop through all the cells
+        // NOTE: We can only look into at MOST 64 bits (a word) at any given time
+        // therefore, we need to use a mask to filter the bits that we are interested in
         for (size_t i = 0; i < _occupied.size(); ++i)
         {
             const size_t remainingBits = totalCells - i * 64;
 
-            const size_t validBits = std::min<size_t>(64, remainingBits);
+            const size_t validBits = std::min<size_t>(64, remainingBits); // grabs at MOST 64 bits
 
-            const uint64_t validMask = validBits == 64 ? ~uint64_t {0} : (uint64_t {1} << validBits) - 1;
+            // Create a mask based on the number of bits left
+            const uint64_t validMask = (validBits == 64) ? ~uint64_t {0} : ((uint64_t {1} << validBits) - 1);
 
             freeCells += static_cast<size_t>(std::popcount(~_occupied[i] & validMask));
         }
@@ -407,7 +411,7 @@ class ExactSolver
             ++_remaining.at(ref.shape);
         }
 
-        // Also consider leaving the selected cell empty.
+        // Also consider leaving the selected cell empty
         _occupied[bestCell / 64] |= uint64_t {1} << (bestCell % 64);
 
         if (Backtrack())
@@ -423,15 +427,44 @@ class ExactSolver
     }
 
   private:
+    /// @brief Reference to the region being solved.
+    ///
+    /// Provides the dimensions and required quantities of each shape.
+    /// The referenced region must outlive this solver instance.
     const Region& _region;
+
+    /// @brief Reference to the available placement groups.
+    ///
+    /// Maps each shape to the list of valid placements for that shape.
+    /// The referenced placement groups must outlive this solver instance.
     const PlacementGroups& _placementGroups;
 
+    /// @brief Bitset representing occupied and unavailable cells.
+    ///
+    /// Each bit corresponds to a cell in the region:
+    /// - 0: The cell is available for placement.
+    /// - 1: The cell is occupied or has been explicitly left empty.
+    ///
+    /// The vector uses 64-bit words to store the cell states efficiently.
     std::vector<uint64_t> _occupied;
 
+    /// @brief Number of remaining presents required for each shape.
+    ///
+    /// Maps each shape identifier to the number of instances that still
+    /// need to be placed. The count is decremented when a placement is
+    /// applied and restored when backtracking.
     std::unordered_map<uint8_t, uint16_t> _remaining;
 
+    /// @brief Reverse index mapping cells to placements that cover them.
+    ///
+    /// _byCell[i] represents the placement groups at cell i.
     std::vector<std::vector<PlacementRef>> _byCell;
 
+    /// @brief Memoization cache containing previously failed search states.
+    ///
+    /// Stores serialized state keys representing configurations that have
+    /// already been determined to have no valid solution. These states can
+    /// be skipped when encountered again, avoiding redundant backtracking.
     std::unordered_set<std::string> _failed;
 };
 
